@@ -8,7 +8,10 @@ services:
     command: >
       redis-server
       --appendonly yes
+      --save ""
       --requirepass ${REDIS_PASSWORD}
+      --maxmemory ${REDIS_MAXMEMORY:-1gb}
+      --maxmemory-policy noeviction
     volumes:
       - redis_data:/data
     ports:
