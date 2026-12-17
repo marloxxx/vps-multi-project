@@ -21,10 +21,13 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./traefik.yml:/etc/traefik/traefik.yml:ro
       - ./acme.json:/letsencrypt/acme.json
+      - /opt/ssl/ptsi/certs:/certs:ro
+      - /opt/ssl/ptsi/dynamic:/etc/traefik/dynamic-ssl:ro
     networks:
       proxy:
       # Fixed IP so Keycloak can trust Traefik by address (KC_PROXY_TRUSTED_ADDRESSES).
-      # Create once first: docker network create --subnet 172.31.250.0/29 keycloak-edge
+      # Create once first (--ip-range keeps .2 out of automatic allocation):
+      #   docker network create --subnet 172.31.250.0/29 --ip-range 172.31.250.4/30 keycloak-edge
       keycloak-edge:
         ipv4_address: 172.31.250.2
 

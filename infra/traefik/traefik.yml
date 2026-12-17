@@ -30,6 +30,9 @@ providers:
     endpoint: "unix:///var/run/docker.sock"
     exposedByDefault: false
     network: proxy
+  file:
+    directory: /etc/traefik/dynamic-ssl
+    watch: true
 
 # Registered so leftover app labels (tls.certresolver=letsencrypt) still work.
 # Stack routers omit that label and use file-loaded PEM instead.
